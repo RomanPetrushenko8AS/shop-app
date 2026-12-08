@@ -28,9 +28,7 @@ import java.util.Set;
 
 public class StudentCardGrouper {
 
-    /**
-     * Одна проблема, найденная при чтении: чья запись, какое поле, что не так.
-     */
+    // Record класс для обнаружения проблем, найденных при чтении: чья запись, какое поле, что не так.
     public record Problem(String uid, String field, String message) {
     }
 
@@ -230,9 +228,7 @@ public class StudentCardGrouper {
     }
 
 
-    /**
-     * Общая запись: BOM + строка заголовков + строки данных, разделитель ';'.
-     */
+    //Общая запись: BOM + строка заголовков + строки данных, разделитель ';'.
     private static void writeRows(Path out, String[] header, Collection<String[]> rows) throws IOException {
         Path parent = out.toAbsolutePath().getParent();
         if (parent != null) {
@@ -268,7 +264,7 @@ public class StudentCardGrouper {
     private static final String TARGET_TABLE = "UNIVERSE.STUD_UUID";
     private static final String NL = System.lineSeparator();
 
-    /** Oracle: сумма столбцов всех INTO в INSERT ALL <= 999, у нас 2 столбца -> максимум 499 строк. */
+    // Oracle: сумма столбцов всех INTO в INSERT ALL <= 999, у нас 2 столбца -> максимум 499 строк.
     private static final int MAX_ROWS_PER_INSERT_ALL = 499;
 
     private int rowsPerStatement = 300;   // сколько INTO в одном INSERT ALL
@@ -286,15 +282,15 @@ public class StudentCardGrouper {
         this.rowsPerFile = rowsPerFile;
     }
 
-    /** Строковый литерал Oracle: значение в одинарных кавычках, внутренние кавычки удваиваются. */
+    // Строковый литерал Oracle: значение в одинарных кавычках, внутренние кавычки удваиваются.
     private static String sqlLiteral(Object value) {
         return "'" + String.valueOf(value).replace("'", "''") + "'";
     }
 
-    /**
-     * Записывает одну группу в один или несколько .txt файлов.
-     * Возвращает список созданных файлов (для пустой группы список пуст, файлы не создаются).
-     */
+
+     // Записывает одну группу в один или несколько .txt файлов.
+     // Возвращает список созданных файлов (для пустой группы список пуст, файлы не создаются).
+
     private <V> List<Path> writeGroupSql(Path dir, String baseName, Map<String, V> group) throws IOException {
         List<Path> written = new ArrayList<>();
         if (group.isEmpty()) {
@@ -332,7 +328,7 @@ public class StudentCardGrouper {
         return written;
     }
 
-    /** Записывает SQL-файлы всех четырех групп в папку dir. */
+    //Записывает SQL-файлы всех четырех групп в папку dir.
     public List<Path> writeAllSql(Path dir) throws IOException {
         List<Path> all = new ArrayList<>();
         all.addAll(writeGroupSql(dir, "group1_vuz_id", group1));
